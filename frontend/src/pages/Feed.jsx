@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import axios from 'axios';
 
 const Feed = () => {
 
@@ -10,6 +11,15 @@ const Feed = () => {
         }
         
     ])
+// [] this is empty array use krte hai dependence ke liye
+    useEffect(()=>{
+        axios.get("http://localhost:5000/posts")
+        .then((res)=>{
+            console.log(res.data)
+
+        })
+
+    },[])
   return (
    <section className='feed-section'>
     
