@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const Feed = () => {
 
-    const [posts, Setposts]= useState([
+    const [posts, setPosts]= useState([
         {
         _id : "1",
         image : "https://cdn.pixabay.com/photo/2016/11/21/06/53/beautiful-natural-image-1844362_1280.jpg",
@@ -15,7 +15,7 @@ const Feed = () => {
     useEffect(()=>{
         axios.get("http://localhost:5000/posts")
         .then((res)=>{
-            console.log(res.data)
+            setPosts(res.data.posts)
 
         })
 
